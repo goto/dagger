@@ -29,7 +29,7 @@ def flinkVersion = rootProject.flinkVersion
 version = rootProject.file('version.txt').text.trim()
 
 def minimalVersion = version
-def dependenciesVersion = "1.5.4-rc1"
+def dependenciesVersion = "1.5.4"
 
 description = """dagger to the heart!"""
 
