@@ -402,6 +402,30 @@ Defines the InfluxDB flush duration in milliseconds. Find more details on using 
 * Type: `optional`
 * Default value:  `0`
 
+#### `SINK_INFLUX_CONNECT_TIMEOUT_MS`
+
+Defines the HTTP connect timeout, in milliseconds, of the InfluxDB client.
+
+* Example value: `10000`
+* Type: `optional`
+* Default value: `10000`
+
+#### `SINK_INFLUX_RESPONSE_TIMEOUT_MS`
+
+Defines how long, in milliseconds, a batch write waits for InfluxDB to respond after the request has been sent \(the HTTP client's read timeout; it applies to writes, not only to queries\). A write that times out fails the job, so raise this if InfluxDB is slow to acknowledge writes \(`java.net.SocketTimeoutException: timeout`\).
+
+* Example value: `30000`
+* Type: `optional`
+* Default value: `10000`
+
+#### `SINK_INFLUX_WRITE_TIMEOUT_MS`
+
+Defines the HTTP write timeout, in milliseconds, of the InfluxDB client: how long sending a batch request body may take.
+
+* Example value: `10000`
+* Type: `optional`
+* Default value: `10000`
+
 ### Kafka Sink
 
 A Kafka sink Dagger \(`SINK_TYPE`=`kafka`\) requires the following variables to be set along with Generic ones.

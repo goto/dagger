@@ -40,7 +40,10 @@ public class InfluxDBSink implements Sink<Row, Void, Void, Void> {
     public SinkWriter<Row, Void, Void> createWriter(InitContext context, List<Void> states) throws IOException {
         InfluxDB influxDB = influxDBFactory.connect(configuration.getString(Constants.SINK_INFLUX_URL_KEY, Constants.SINK_INFLUX_URL_DEFAULT),
                 configuration.getString(Constants.SINK_INFLUX_USERNAME_KEY, Constants.SINK_INFLUX_USERNAME_DEFAULT),
-                configuration.getString(Constants.SINK_INFLUX_PASSWORD_KEY, Constants.SINK_INFLUX_PASSWORD_DEFAULT));
+                configuration.getString(Constants.SINK_INFLUX_PASSWORD_KEY, Constants.SINK_INFLUX_PASSWORD_DEFAULT),
+                configuration.getInteger(Constants.SINK_INFLUX_CONNECT_TIMEOUT_MS_KEY, Constants.SINK_INFLUX_CONNECT_TIMEOUT_MS_DEFAULT),
+                configuration.getInteger(Constants.SINK_INFLUX_RESPONSE_TIMEOUT_MS_KEY, Constants.SINK_INFLUX_RESPONSE_TIMEOUT_MS_DEFAULT),
+                configuration.getInteger(Constants.SINK_INFLUX_WRITE_TIMEOUT_MS_KEY, Constants.SINK_INFLUX_WRITE_TIMEOUT_MS_DEFAULT));
         errorHandler.init(context);
         influxDB.enableBatch(configuration.getInteger(Constants.SINK_INFLUX_BATCH_SIZE_KEY, Constants.SINK_INFLUX_BATCH_SIZE_DEFAULT),
                 configuration.getInteger(Constants.SINK_INFLUX_FLUSH_DURATION_MS_KEY, Constants.SINK_INFLUX_FLUSH_DURATION_MS_DEFAULT),

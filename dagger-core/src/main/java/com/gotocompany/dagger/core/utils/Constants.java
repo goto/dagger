@@ -185,6 +185,14 @@ public class Constants {
     public static final int SINK_INFLUX_BATCH_SIZE_DEFAULT = 0;
     public static final String SINK_INFLUX_FLUSH_DURATION_MS_KEY = "SINK_INFLUX_FLUSH_DURATION_MS";
     public static final int SINK_INFLUX_FLUSH_DURATION_MS_DEFAULT = 0;
+    // HTTP timeouts of the Influx client. Defaults match OkHttp's own defaults (10s), so jobs that do not
+    // set them keep the previous behaviour.
+    public static final String SINK_INFLUX_CONNECT_TIMEOUT_MS_KEY = "SINK_INFLUX_CONNECT_TIMEOUT_MS";
+    public static final int SINK_INFLUX_CONNECT_TIMEOUT_MS_DEFAULT = 10000;
+    public static final String SINK_INFLUX_RESPONSE_TIMEOUT_MS_KEY = "SINK_INFLUX_RESPONSE_TIMEOUT_MS";
+    public static final int SINK_INFLUX_RESPONSE_TIMEOUT_MS_DEFAULT = 10000;
+    public static final String SINK_INFLUX_WRITE_TIMEOUT_MS_KEY = "SINK_INFLUX_WRITE_TIMEOUT_MS";
+    public static final int SINK_INFLUX_WRITE_TIMEOUT_MS_DEFAULT = 10000;
     public static final String SINK_INFLUX_USING_ROW_FIELD_NAMES_KEY = "SINK_INFLUX_WITH_ROW_NAMES_WRITER";
     public static final boolean SINK_INFLUX_USING_ROW_FIELD_NAMES_DEFAULT = false;
 

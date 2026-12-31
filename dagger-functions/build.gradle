@@ -99,3 +99,6 @@ jacocoTestCoverageVerification {
         }
     }
 }
+
+// Expose custom configurations to the Eclipse model (used by VS Code / Buildship)
+eclipse.classpath.plusConfigurations += [configurations.minimalFunctionsJar, configurations.dependenciesFunctionsJar]

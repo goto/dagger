@@ -16,3 +16,4 @@ bin
 dagger-common/src/generated-sources/
 plans
 .cursor
+.vscode
