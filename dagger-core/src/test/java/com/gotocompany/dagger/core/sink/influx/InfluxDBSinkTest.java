@@ -23,6 +23,7 @@ import java.util.function.BiConsumer;
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -63,7 +64,11 @@ public class InfluxDBSinkTest {
         when(configuration.getInteger(Constants.SINK_INFLUX_BATCH_SIZE_KEY, Constants.SINK_INFLUX_BATCH_SIZE_DEFAULT)).thenReturn(100);
         when(configuration.getInteger(Constants.SINK_INFLUX_FLUSH_DURATION_MS_KEY, Constants.SINK_INFLUX_FLUSH_DURATION_MS_DEFAULT)).thenReturn(1000);
 
-        when(influxDBFactory.connect(any(), any(), any())).thenReturn(influxDb);
+        when(configuration.getInteger(Constants.SINK_INFLUX_CONNECT_TIMEOUT_MS_KEY, Constants.SINK_INFLUX_CONNECT_TIMEOUT_MS_DEFAULT)).thenReturn(Constants.SINK_INFLUX_CONNECT_TIMEOUT_MS_DEFAULT);
+        when(configuration.getInteger(Constants.SINK_INFLUX_RESPONSE_TIMEOUT_MS_KEY, Constants.SINK_INFLUX_RESPONSE_TIMEOUT_MS_DEFAULT)).thenReturn(Constants.SINK_INFLUX_RESPONSE_TIMEOUT_MS_DEFAULT);
+        when(configuration.getInteger(Constants.SINK_INFLUX_WRITE_TIMEOUT_MS_KEY, Constants.SINK_INFLUX_WRITE_TIMEOUT_MS_DEFAULT)).thenReturn(Constants.SINK_INFLUX_WRITE_TIMEOUT_MS_DEFAULT);
+
+        when(influxDBFactory.connect(any(), any(), any(), anyInt(), anyInt(), anyInt())).thenReturn(influxDb);
         when(context.metricGroup()).thenReturn(metricGroup);
         when(metricGroup.addGroup(Constants.SINK_INFLUX_LATE_RECORDS_DROPPED_KEY)).thenReturn(metricGroup);
         when(metricGroup.addGroup(Constants.NONFATAL_EXCEPTION_METRIC_GROUP_KEY,
@@ -78,7 +83,18 @@ public class InfluxDBSinkTest {
         List<Void> state = new ArrayList<>();
         influxDBSink.createWriter(context, state);
 
-        verify(influxDBFactory).connect("http://localhost:1111", "usr", "pwd");
+        verify(influxDBFactory).connect("http://localhost:1111", "usr", "pwd", 10000, 10000, 10000);
+    }
+
+    @Test
+    public void shouldPassConfiguredHttpTimeoutsToInfluxDbFactory() throws Exception {
+        when(configuration.getInteger(Constants.SINK_INFLUX_CONNECT_TIMEOUT_MS_KEY, Constants.SINK_INFLUX_CONNECT_TIMEOUT_MS_DEFAULT)).thenReturn(5000);
+        when(configuration.getInteger(Constants.SINK_INFLUX_RESPONSE_TIMEOUT_MS_KEY, Constants.SINK_INFLUX_RESPONSE_TIMEOUT_MS_DEFAULT)).thenReturn(30000);
+        when(configuration.getInteger(Constants.SINK_INFLUX_WRITE_TIMEOUT_MS_KEY, Constants.SINK_INFLUX_WRITE_TIMEOUT_MS_DEFAULT)).thenReturn(20000);
+        InfluxDBSink influxDBSink = new InfluxDBSink(influxDBFactory, configuration, new String[]{}, errorHandler, influxSinkOverrides);
+        influxDBSink.createWriter(context, new ArrayList<>());
+
+        verify(influxDBFactory).connect("http://localhost:1111", "usr", "pwd", 5000, 30000, 20000);
     }
 
     @Test

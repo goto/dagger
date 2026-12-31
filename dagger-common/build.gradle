@@ -172,3 +172,6 @@ idea {
         testSourceDirs += project.sourceSets.test.java.srcDirs
     }
 }
+
+// Expose custom configurations to the Eclipse model (used by VS Code / Buildship)
+eclipse.classpath.plusConfigurations += [configurations.minimalCommonJar, configurations.dependenciesCommonJar]

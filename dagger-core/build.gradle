@@ -308,3 +308,6 @@ task runFlink(type: JavaExec, dependsOn: classes) {
     classpath = sourceSets.main.runtimeClasspath
     environment properties
 }
+
+// Expose custom configurations to the Eclipse model (used by VS Code / Buildship)
+eclipse.classpath.plusConfigurations += [configurations.minimalJar, configurations.dependenciesJar]
